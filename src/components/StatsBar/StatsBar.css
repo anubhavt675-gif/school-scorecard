@@ -1,0 +1,76 @@
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 540px) {
+  .stats-bar { grid-template-columns: 1fr; }
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+/* Corner accent */
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.stat-card--total::after  { background: var(--neon);       box-shadow: var(--neon-glow); }
+.stat-card--pass::after   { background: var(--pass-color);  box-shadow: var(--pass-glow); }
+.stat-card--fail::after   { background: var(--score-color); box-shadow: var(--score-glow); }
+
+/* Removed ring, unused in terminal style */
+.stat-card__ring { display: none; }
+
+.stat-card__label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.stat-card__value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-card--total .stat-card__value {
+  color: var(--neon);
+  text-shadow: var(--neon-glow);
+}
+
+.stat-card--pass .stat-card__value {
+  color: var(--pass-color);
+  text-shadow: var(--pass-glow);
+}
+
+.stat-card--fail .stat-card__value {
+  color: var(--score-color);
+  text-shadow: var(--score-glow);
+}
+
+/* Icon hidden in terminal mode */
+.stat-card__icon { display: none; }
+.stat-card__body { display: flex; flex-direction: column; }

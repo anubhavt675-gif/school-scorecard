@@ -1,0 +1,156 @@
+.add-form {
+  padding: 0;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+/* Shake animation */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}
+.add-form--shake { animation: shake 0.5s ease-in-out; }
+
+/* Header bar */
+.add-form__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,212,255,0.03);
+}
+
+.add-form__header-icon {
+  font-size: 0.7rem;
+  color: var(--neon);
+}
+
+.add-form__title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--neon);
+  font-weight: 400;
+}
+
+/* Form body */
+.add-form__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+}
+
+@media (max-width: 580px) {
+  .add-form__body { grid-template-columns: 1fr; }
+}
+
+/* Field group */
+.add-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.add-form__label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.add-form__input {
+  width: 100%;
+  font-size: 0.88rem;
+  color: var(--text-bright);
+  background: rgba(0,212,255,0.04);
+  letter-spacing: 0.05em;
+}
+
+.add-form__input::placeholder { color: var(--text-muted); font-size: 0.82rem; }
+
+/* Validation states */
+.add-form__input--error {
+  border-color: var(--fail-color) !important;
+  box-shadow: 0 0 6px rgba(255,68,102,0.35) !important;
+}
+.add-form__input--valid {
+  border-color: var(--pass-color) !important;
+  box-shadow: 0 0 6px rgba(0,255,136,0.25) !important;
+}
+
+/* Error message */
+.add-form__error {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--fail-color);
+  letter-spacing: 0.05em;
+}
+
+/* Submit wrapper */
+.add-form__submit-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 1.5rem;
+}
+
+.add-form__hint {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+
+/* Button */
+.add-form__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: rgba(0,212,255,0.08);
+  color: var(--neon);
+  border: 1px solid var(--border-strong);
+  font-size: 0.78rem;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  transition: var(--transition);
+  white-space: nowrap;
+  width: 100%;
+}
+
+.add-form__btn:hover:not(:disabled) {
+  background: rgba(0,212,255,0.15);
+  box-shadow: var(--neon-glow);
+  transform: translateY(-1px) scale(1.02);
+}
+
+.add-form__btn--disabled,
+.add-form__btn:disabled {
+  background: transparent;
+  border-color: rgba(255,255,255,0.08);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  opacity: 0.5;
+}
+
+.add-form__btn-icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.add-form__btn:hover:not(:disabled) .add-form__btn-icon {
+  transform: translateX(4px);
+}

@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Core palette */
+  --bg-base:       #060b18;
+  --bg-card:       #0a1120;
+  --bg-card-hover: #0d1628;
+  --border:        rgba(0, 212, 255, 0.18);
+  --border-strong: rgba(0, 212, 255, 0.45);
+
+  /* Neon accents */
+  --neon:          #00d4ff;
+  --neon-dim:      rgba(0, 212, 255, 0.08);
+  --neon-glow:     0 0 8px #00d4ff, 0 0 24px rgba(0,212,255,0.35);
+  --neon-glow-lg:  0 0 16px #00d4ff, 0 0 48px rgba(0,212,255,0.4), 0 0 80px rgba(0,212,255,0.15);
+
+  /* Status */
+  --pass-color:    #00ff88;
+  --pass-bg:       rgba(0, 255, 136, 0.08);
+  --pass-border:   rgba(0, 255, 136, 0.35);
+  --pass-glow:     0 0 6px #00ff88, 0 0 18px rgba(0,255,136,0.3);
+
+  --fail-color:    #ff4466;
+  --fail-bg:       rgba(255, 68, 102, 0.08);
+  --fail-border:   rgba(255, 68, 102, 0.35);
+  --fail-glow:     0 0 6px #ff4466, 0 0 18px rgba(255,68,102,0.3);
+
+  /* Score highlight */
+  --score-color:   #ffd700;
+  --score-glow:    0 0 6px #ffd700;
+
+  /* Text */
+  --text-main:     #cdd9e5;
+  --text-bright:   #e8f4f8;
+  --text-muted:    #4a6375;
+  --text-label:    #5d7a8a;
+
+  /* Spacing & shape */
+  --radius:        6px;
+  --transition:    all 0.3s ease;
+}
+
+/* ─── Reset ─────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ─── Body ───────────────────────────────────────── */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  min-height: 100vh;
+  /* Subtle dot-grid background */
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0,212,255,0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+#root {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+/* ─── Shared card ────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  transition: var(--transition);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(0,212,255,0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ─── Base button ────────────────────────────────── */
+button {
+  font-family: 'Share Tech Mono', monospace;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: var(--transition);
+  letter-spacing: 0.05em;
+}
+
+button:active { transform: scale(0.96); }
+
+/* ─── Base input ─────────────────────────────────── */
+input {
+  font-family: 'Share Tech Mono', monospace;
+  background: rgba(0, 212, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-bright);
+  padding: 0.6rem 0.9rem;
+  transition: var(--transition);
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--neon);
+  box-shadow: var(--neon-glow), inset 0 0 12px rgba(0,212,255,0.05);
+}
+
+input::placeholder { color: var(--text-muted); }
+
+/* ─── Animations ─────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes highlightRow {
+  0%   { background-color: rgba(0, 212, 255, 0.1); }
+  100% { background-color: transparent; }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ─── Footer ─────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  padding: 1.5rem 0 0.5rem;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+

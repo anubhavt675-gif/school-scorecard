@@ -1,0 +1,88 @@
+.student-table__empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--border);
+}
+
+.student-table__empty-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.5;
+}
+
+.student-table__empty-text {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.student-table__empty-hint {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-top: 0.35rem;
+  opacity: 0.6;
+}
+
+/* Wrapper card */
+.student-table__wrapper {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Section label bar */
+.student-table__wrapper::before {
+  content: '● STUDENT RECORDS';
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--neon);
+  padding: 0.65rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,212,255,0.03);
+}
+
+/* Scroll */
+.student-table__scroll {
+  overflow-x: auto;
+}
+
+/* Table */
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+}
+
+.student-table thead tr {
+  background: rgba(0, 212, 255, 0.04);
+  border-bottom: 1px solid var(--border);
+}
+
+.student-table thead th {
+  padding: 0.7rem 1.1rem;
+  text-align: left;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--neon);
+  white-space: nowrap;
+}
+
+.student-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Entries count in top-right */
+.student-table__count {
+  position: absolute;
+  top: 0.65rem;
+  right: 1.2rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
